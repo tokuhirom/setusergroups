@@ -11,6 +11,7 @@ EXTRA_DIST = $(man_MANS) $(TESTS) README.pod
 POD2MAN_FLAGS = --name=setusergroups --section=1 --center="User Commands" --release="$(PACKAGE_STRING)"
 
 dist-hook:
+	rm -f $(distdir)/setusergroups.1
 	pod2man $(POD2MAN_FLAGS) $(srcdir)/README.pod > $(distdir)/setusergroups.1
 
 update-man:
