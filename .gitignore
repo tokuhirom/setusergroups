@@ -12,3 +12,14 @@
 /config.h
 /config.status
 /stamp-h1
+/configure
+/Makefile.in
+/compile
+/configure~
+/config.h.in~
+/*.o
+/t/*.log
+/t/*.trs
+/test-suite.log
+/setusergroups-*.tar.gz
+/test-driver

@@ -5,7 +5,7 @@ AC_PREREQ([2.68])
 AC_INIT(setusergroups, 1.0.0, tokuhirom@gmail.com)
 AM_INIT_AUTOMAKE
 AC_CONFIG_SRCDIR([setusergroups.c])
-AC_CONFIG_HEADER([config.h])
+AC_CONFIG_HEADERS([config.h])
 
 # Checks for programs.
 AC_PROG_CC

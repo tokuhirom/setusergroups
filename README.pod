@@ -1,4 +1,4 @@
-=for HTML <a href="https://travis-ci.org/tokuhirom/setusergroups"><img src="https://travis-ci.org/tokuhirom/setusergroups.svg?branch=master"></a>
+=for HTML <a href="https://github.com/tokuhirom/setusergroups/actions/workflows/ci.yml"><img src="https://github.com/tokuhirom/setusergroups/actions/workflows/ci.yml/badge.svg"></a>
 
 =head1 NAME
 
@@ -24,10 +24,21 @@ setusergroups support for supplementary groups.
 
 =head1 INSTALL
 
-This tool uses autotools.
+This tool uses autotools. From a release tarball:
 
     $ ./configure
     $ make && make install
+
+From a git checkout, generate the configure script first (needs autoconf and automake):
+
+    $ autoreconf -i
+    $ ./configure
+    $ make && make install
+
+=head1 TESTS
+
+    $ make check          # tests that do not need root
+    $ sudo make check     # also runs the tests that switch accounts
 
 =head1 LICENSE
 

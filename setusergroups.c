@@ -42,6 +42,14 @@ int main(int argc, char** argv) {
     return 111;
   }
 
+  /* Make sure the privileges were dropped permanently. */
+  if (pwnam->pw_uid != 0 &&
+      (setuid(0) != -1 || seteuid(0) != -1 ||
+       (pwnam->pw_gid != 0 && setgid(0) != -1))) {
+    fprintf(stderr, "failed to drop root privileges\n");
+    return 111;
+  }
+
   execvp(argv[2], &(argv[2]));
 
   perror("exec failed");

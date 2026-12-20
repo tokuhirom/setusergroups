@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Install autotools
+        run: sudo apt-get update && sudo apt-get install -y autoconf automake
+      - run: autoreconf -i
+      - run: ./configure
+      - run: make CFLAGS="-g -O2 -Wall -Wextra -Werror"
+      - name: Test as non-root
+        run: make check || { cat test-suite.log; exit 1; }
+      - name: Test as root
+        run: sudo make check || { cat test-suite.log; exit 1; }
+      - run: make distcheck

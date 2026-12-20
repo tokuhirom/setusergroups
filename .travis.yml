@@ -1,6 +1,0 @@
-language: c
-sudo: false
-before_install:
-  - autoconf --version
-  - autoreconf -i
-script: ./configure && make
